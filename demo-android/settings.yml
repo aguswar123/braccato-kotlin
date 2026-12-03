@@ -1,0 +1,30 @@
+# Braccato demo settings (mirrors the 3-dot menu > Settings panel)
+
+layout: scroll            # scroll | stage
+
+text:
+  font: mono              # mono | sans | serif | cursive
+  font_size_dp: 32        # 18 - 60
+  line_spacing_dp: 24     # 4 - 48
+  inactive_opacity: 0.3   # 0.05 - 0.8
+
+timing:
+  lyric_offset_s: 0.0     # -2.0 - 2.0
+
+look:
+  cover_colors: true      # background and text color from album cover
+  player_controls: true
+  smooth_scroll: true
+
+animations:
+  line_scale: true
+  word_wobble: true
+  highlight_swipe: true
+  highlight_glow: true
+  highlight_fade: true
+  scroll: true
+  instrumental: true
+
+lyrics_source:
+  read_from_audio_tags: true   # ID3 USLT/TXXX, Vorbis comments, MP4 ©lyr
+  prefer_ttml: true
