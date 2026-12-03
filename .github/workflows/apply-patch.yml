@@ -1,0 +1,38 @@
+name: Apply patch
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_file:
+        description: Patch file name in the repo root
+        required: true
+        default: demo-android.patch
+      commit_message:
+        description: Commit message
+        required: true
+        default: "Add demo-android app: cover/title/artist header, 3-dot menu, embedded TTML reader, settings"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check patch
+        run: git apply --check "${{ inputs.patch_file }}"
+
+      - name: Apply patch and remove it
+        run: |
+          git apply "${{ inputs.patch_file }}"
+          rm -f "${{ inputs.patch_file }}"
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "${{ inputs.commit_message }}"
+          git push
